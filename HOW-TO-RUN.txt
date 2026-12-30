@@ -1,0 +1,26 @@
+CREDENCE - how to run (synthetic data only)
+
+QUICKEST: unzip, then double-click frontend\Credence-demo.html. No install needed.
+It is a built copy: it does not change when you edit the source.
+
+RUN FROM SOURCE (needs Node 20.19+ or 22.12+; check with: node -v)
+Unzip first (Extract All). Open PowerShell inside the "credence\frontend" folder:
+    npm ci
+    npm run dev
+Open the address it prints (usually http://localhost:5173).
+
+OPTIONAL BACKEND (needs Python 3.11+). In a first PowerShell window:
+    cd backend
+    py -m venv .venv
+    .\.venv\Scripts\python -m pip install -r requirements.txt
+    .\.venv\Scripts\python -m uvicorn app.main:app --port 8000
+In a second window, in the "credence\frontend" folder:
+    $env:VITE_API_URL="http://localhost:8000"; npm run dev
+The frontend must be on port 5173, or the backend will refuse its requests.
+
+IF POWERSHELL SAYS "running scripts is disabled": use npm.cmd in place of npm.
+
+Installation, deployment and the Research Lab: see README.md.
+
+DEPLOYMENT
+See "Production" in backend/README.md. Build the frontend in the "frontend" folder; upload frontend/dist.

@@ -1,0 +1,24 @@
+﻿.env
+.env.*
+!.env.example
+
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+dist/
+build/
+
+.idea/
+.vscode/
+
+.DS_Store
+Thumbs.db
+
+*.log
+
+# Generated ML model artifacts
+backend/app/ml_benchmark/artifacts/research/*.joblib

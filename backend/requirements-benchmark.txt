@@ -1,0 +1,11 @@
+-r requirements.txt
+# Needed only to load the public credit benchmark artifacts.
+# Pin these to the versions the model was trained with.
+joblib
+numpy
+pandas
+scikit-learn
+xgboost
+
+xlrd
+matplotlib

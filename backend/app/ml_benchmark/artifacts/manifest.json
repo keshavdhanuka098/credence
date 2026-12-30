@@ -1,0 +1,14 @@
+{
+  "model_version": "xgboost-70-15-15-seed42",
+  "model": {
+    "file": "research_xgboost.joblib",
+    "sha256": "f8c984d00ca2fc61a2a82fdec3b10b3ea65b6336fb4f469d1c8113b3e9ff772b",
+    "format": "joblib"
+  },
+  "column_map": {},
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0",
+    "numpy": "2.4.6"
+  }
+}

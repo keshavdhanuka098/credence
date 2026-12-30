@@ -1,0 +1,9 @@
+{
+  "steps": [
+    "In backend/: pip install -r requirements-benchmark.txt (use the library versions the model was trained with).",
+    "Copy the trained model and fitted preprocessing pipeline into backend/app/ml_benchmark/artifacts/.",
+    "In backend/: python -m app.ml_benchmark.register --model model.joblib --preprocessor preprocessor.joblib --version v1 (use your file names; omit --preprocessor if the model file contains the pipeline).",
+    "In backend/: python -m app.ml_benchmark.evaluate held_out_test.csv --target \"default payment next month\" (the original held-out test set; needed for reproduced results and charts).",
+    "Restart the backend and reload this page."
+  ]
+}

@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #090d0d;
+  --color-panel: #111817;
+  --color-raise: #18211f;
+  --color-line: rgb(240 240 232 / .12);
+  --color-bone: #f0f0e8;
+  --color-mute: #93a3a6;
+  --color-verify: #75d6a1;
+  --color-signal: #8aa9bd;
+  --color-risk: #e8735c;
+  --color-watch: #d9a85b;
+  --font-display: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --text-xs: .8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: .9rem;
+  --text-sm--line-height: 1.55;
+}
+
+:root { color-scheme: dark; }
+html { background: var(--color-ink); }
+body { margin: 0; background: var(--color-ink); color: var(--color-bone); font-family: var(--font-sans); line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+p, figcaption, dd { text-wrap: pretty; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 550; letter-spacing: -0.022em; line-height: 1.15; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+button { cursor: pointer; }
+.num { font-family: var(--font-sans); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.015em; }
+.grid-bg {
+  background-image: linear-gradient(rgb(141 154 174 / .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(141 154 174 / .055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:2.5rem; padding:0 1rem; border:1px solid var(--color-line); border-radius:4px; font-size:.875rem; transition:border-color .2s, background-color .2s; }
+.btn:hover { border-color: var(--color-mute); background: var(--color-raise); }
+.btn-primary { background: var(--color-bone); color: var(--color-ink); border-color: var(--color-bone); font-weight:600; }
+.btn-primary:hover { background:#fff; }
+.field { background: var(--color-ink); border:1px solid var(--color-line); border-radius:4px; min-height:2.5rem; padding:0 .75rem; font-size:.875rem; color:var(--color-bone); }
+input[type=range] { accent-color: var(--color-signal); width:100%; height:1.5rem; }
+.react-flow__attribution { background: transparent !important; }
+.react-flow__attribution a { color: var(--color-mute) !important; }
+.react-flow__controls button { background: var(--color-raise); border-color: var(--color-line); fill: var(--color-bone); }
+.react-flow__handle { opacity: 0; pointer-events: none; }
+.flow-dash { stroke-dasharray: 5 7; animation: dash 1.4s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+}
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation: none !important; transition-duration: 0s !important; }
+@media print {
+  .no-print { display:none !important; }
+  html, body { background:#fff; color:#000; }
+  .print-sheet { border:0 !important; background:#fff !important; color:#000 !important; }
+  .print-sheet * { color:#000 !important; }
+}
+
+h1 em, h2 em { font-family: var(--font-serif); font-weight:400; letter-spacing:-.012em; font-size:1.08em; }
+.display { font-size:clamp(3rem,8.6vw,8.25rem); line-height:.98; letter-spacing:-.048em; font-weight:580; }
+.display em { font-size:1.14em; color:var(--color-verify); }
+.title { font-size:clamp(2.25rem,4.8vw,4.5rem); line-height:1.04; letter-spacing:-.035em; }
+.mask { display:block; overflow:hidden; padding-bottom:.08em; }
+.ln { display:block; }
+.outline { color:transparent; -webkit-text-stroke:1px rgb(240 240 232 / .16); }
+body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.05; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media print { body::after { display:none; } }
